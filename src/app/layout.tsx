@@ -15,6 +15,24 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Markdown Studio",
   description: "A minimal markdown editor with live preview",
+  keywords: ["markdown", "editor", "preview", "studio", "markdown studio"],
+  openGraph: {
+    title: "Markdown Studio",
+    description: "A minimal markdown editor with live preview",
+    type: "website",
+    locale: "en",
+  },
+  icons: {
+    icon: "/logo-light.png",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
 };
 
 export default function RootLayout({

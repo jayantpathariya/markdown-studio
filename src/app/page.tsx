@@ -78,7 +78,9 @@ export default function Home() {
         <div
           className={cn(
             "grid h-full",
-            viewMode === "split" ? "grid-cols-[1fr_1px_1fr]" : "grid-cols-1"
+            viewMode === "split"
+              ? "grid-rows-2 grid-cols-1 md:grid-rows-1 md:grid-cols-[1fr_1px_1fr]"
+              : "grid-cols-1"
           )}
         >
           {showEditor && (
@@ -91,7 +93,7 @@ export default function Home() {
           )}
 
           {viewMode === "split" && (
-            <div className="h-full w-px bg-border-color transition-colors duration-300" />
+            <div className="bg-border-subtle transition-colors duration-300 w-full h-px md:w-px md:h-full" />
           )}
 
           {showPreview && (

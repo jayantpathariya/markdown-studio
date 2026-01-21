@@ -170,19 +170,19 @@ export const Preview = forwardRef<HTMLDivElement, PreviewProps>(
         onScroll={handleScroll}
         className="h-full overflow-y-auto overflow-x-hidden bg-bg-primary"
       >
-        <article className="p-8 max-w-3xl mx-auto text-text-primary text-base leading-relaxed animate-fade-in">
+        <article className="p-4 md:p-8 max-w-3xl mx-auto text-text-primary text-base leading-relaxed animate-fade-in">
           <ReactMarkdown
             remarkPlugins={[remarkGfm, remarkMath]}
             rehypePlugins={[rehypeKatex]}
             components={{
               code: CodeBlock,
               h1: ({ children }) => (
-                <h1 className="text-4xl font-bold tracking-tight mt-8 mb-6 text-text-primary">
+                <h1 className="text-3xl md:text-4xl font-bold tracking-tight mt-8 mb-6 text-text-primary">
                   {children}
                 </h1>
               ),
               h2: ({ children }) => (
-                <h2 className="text-2xl font-semibold tracking-tight mt-10 mb-4 text-text-primary border-b border-border-subtle pb-2">
+                <h2 className="text-xl md:text-2xl font-semibold tracking-tight mt-10 mb-4 text-text-primary border-b border-border-subtle pb-2">
                   {children}
                 </h2>
               ),

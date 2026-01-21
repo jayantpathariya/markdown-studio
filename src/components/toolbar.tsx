@@ -4,16 +4,16 @@ import {
   Sun,
   Moon,
   Columns2,
-  PanelLeft,
-  PanelRight,
+  Pencil,
+  Eye,
   Download,
   Link2,
   Link2Off,
-  Type,
 } from "lucide-react";
 import { useEditorStore, type ViewMode } from "@/store/editor-store";
 import { exportToHTML } from "@/lib/export";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 export function Toolbar() {
   const {
@@ -28,13 +28,9 @@ export function Toolbar() {
 
   const viewModes: { mode: ViewMode; icon: React.ReactNode; label: string }[] =
     [
-      { mode: "editor", icon: <PanelLeft size={16} />, label: "Editor only" },
+      { mode: "editor", icon: <Pencil size={16} />, label: "Editor only" },
       { mode: "split", icon: <Columns2 size={16} />, label: "Split view" },
-      {
-        mode: "preview",
-        icon: <PanelRight size={16} />,
-        label: "Preview only",
-      },
+      { mode: "preview", icon: <Eye size={16} />, label: "Preview only" },
     ];
 
   const handleExportHTML = () => {
@@ -42,12 +38,15 @@ export function Toolbar() {
   };
 
   return (
-    <header className="flex items-center justify-between h-14 px-6 border-b border-border-subtle bg-bg-primary/80 backdrop-blur-md sticky top-0 z-10 transition-colors duration-300">
+    <header className="flex items-center justify-between h-14 px-4 md:px-6 border-b border-border-subtle bg-bg-primary/80 backdrop-blur-md sticky top-0 z-10 transition-colors duration-300 overflow-x-auto scrollbar-hide">
       <div className="flex items-center gap-3">
-        <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-accent text-accent-foreground">
-          <Type size={20} className="font-bold" />
-        </div>
-        <span className="text-sm font-semibold tracking-wide text-text-primary">
+        <Image
+          src={theme === "dark" ? "/logo-light.png" : "/logo-dark.png"}
+          width={30}
+          height={30}
+          alt="Markdown Studio Logo"
+        />
+        <span className="text-sm font-semibold tracking-wide text-text-primary hidden sm:block">
           Markdown Studio
         </span>
       </div>
@@ -63,7 +62,8 @@ export function Toolbar() {
                 "flex items-center justify-center w-8 h-8 rounded-md transition-all duration-200",
                 "text-text-secondary hover:text-text-primary",
                 viewMode === mode &&
-                  "bg-bg-primary text-text-primary shadow-sm ring-1 ring-border-subtle"
+                  "bg-bg-primary text-text-primary shadow-sm ring-1 ring-border-subtle",
+                mode === "split" && "hidden sm:flex"
               )}
               title={label}
               aria-label={label}
