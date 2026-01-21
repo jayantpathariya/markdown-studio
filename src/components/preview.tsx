@@ -3,8 +3,12 @@
 import { forwardRef, useCallback } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { useEditorStore } from "@/store/editor-store";
+import { MermaidDiagram } from "./mermaid";
+import "katex/dist/katex.min.css";
 
 interface PreviewProps {
   onScroll?: (scrollPercentage: number) => void;
@@ -136,7 +140,14 @@ export const Preview = forwardRef<HTMLDivElement, PreviewProps>(
         ...props
       }: React.ComponentPropsWithoutRef<"code"> & { inline?: boolean }) => {
         const match = /language-(\w+)/.exec(className || "");
+        const language = match ? match[1] : "";
         const inline = !match;
+        const codeContent = String(children).replace(/\n$/, "");
+
+        // Handle Mermaid diagrams
+        if (language === "mermaid") {
+          return <MermaidDiagram chart={codeContent} />;
+        }
 
         if (inline) {
           return (
@@ -152,7 +163,7 @@ export const Preview = forwardRef<HTMLDivElement, PreviewProps>(
         return (
           <SyntaxHighlighter
             style={theme === "dark" ? customDarkTheme : customLightTheme}
-            language={match[1]}
+            language={language}
             PreTag="div"
             customStyle={{
               margin: 0,
@@ -162,7 +173,7 @@ export const Preview = forwardRef<HTMLDivElement, PreviewProps>(
               overflow: "auto",
             }}
           >
-            {String(children).replace(/\n$/, "")}
+            {codeContent}
           </SyntaxHighlighter>
         );
       },
@@ -177,7 +188,8 @@ export const Preview = forwardRef<HTMLDivElement, PreviewProps>(
       >
         <article className="p-6 max-w-none text-text-primary text-base leading-7">
           <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
+            remarkPlugins={[remarkGfm, remarkMath]}
+            rehypePlugins={[rehypeKatex]}
             components={{
               code: CodeBlock,
               h1: ({ children }) => (

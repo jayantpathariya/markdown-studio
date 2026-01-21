@@ -31,12 +31,12 @@ Start typing your markdown here...
 - **Live Preview** - See your changes in real-time
 - **Dark/Light Theme** - Toggle between themes
 - **View Modes** - Editor, Preview, or Split view
-- **Export** - Download as HTML or PDF
+- **Export** - Download as HTML
 - **Scroll Sync** - Editor and preview scroll together
+- **Math (KaTeX)** - Write beautiful equations
+- **Diagrams (Mermaid)** - Create flowcharts and diagrams
 
-## Syntax Examples
-
-### Code Block
+## Code Block
 
 \`\`\`javascript
 function greet(name) {
@@ -44,13 +44,39 @@ function greet(name) {
 }
 \`\`\`
 
-### Task List
+## Math with KaTeX
+
+Inline math: $E = mc^2$
+
+Block math:
+
+$$
+\\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi}
+$$
+
+The quadratic formula:
+
+$$
+x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}
+$$
+
+## Mermaid Diagram
+
+\`\`\`mermaid
+graph TD
+    A[Start] --> B{Is it working?}
+    B -->|Yes| C[Great!]
+    B -->|No| D[Debug]
+    D --> B
+\`\`\`
+
+## Task List
 
 - [x] Create markdown editor
 - [x] Add live preview
+- [x] Add KaTeX support
+- [x] Add Mermaid diagrams
 - [ ] Share with the world
-
-### Quote
 
 > "The only way to do great work is to love what you do." - Steve Jobs
 
