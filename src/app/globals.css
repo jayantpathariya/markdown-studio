@@ -1,26 +1,99 @@
 @import "tailwindcss";
 
+/* ========================================
+   Design Tokens
+   ======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light Theme */
+  --bg-primary: oklch(98% 0.005 240);
+  --bg-secondary: oklch(95% 0.008 240);
+  --bg-tertiary: oklch(90% 0.01 240);
+
+  --text-primary: oklch(15% 0.01 240);
+  --text-secondary: oklch(35% 0.01 240);
+  --text-muted: oklch(55% 0.01 240);
+
+  --border-color: oklch(85% 0.01 240);
+  --border-subtle: oklch(90% 0.005 240);
+
+  --accent: oklch(55% 0.18 250);
+  --accent-hover: oklch(50% 0.2 250);
+}
+
+.dark {
+  --bg-primary: oklch(12% 0.01 250);
+  --bg-secondary: oklch(16% 0.012 250);
+  --bg-tertiary: oklch(22% 0.015 250);
+
+  --text-primary: oklch(95% 0.005 250);
+  --text-secondary: oklch(75% 0.01 250);
+  --text-muted: oklch(55% 0.01 250);
+
+  --border-color: oklch(25% 0.015 250);
+  --border-subtle: oklch(20% 0.01 250);
+
+  --accent: oklch(70% 0.15 250);
+  --accent-hover: oklch(75% 0.18 250);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border-color);
+  --color-border-subtle: var(--border-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ========================================
+   Base Styles
+   ======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ========================================
+   Scrollbar Styling
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
 }

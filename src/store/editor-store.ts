@@ -1,0 +1,91 @@
+"use client";
+
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+
+export type ViewMode = "split" | "editor" | "preview";
+export type Theme = "dark" | "light";
+
+interface EditorState {
+  content: string;
+  theme: Theme;
+  viewMode: ViewMode;
+  scrollSync: boolean;
+  scrollPosition: number;
+
+  // Actions
+  setContent: (content: string) => void;
+  setTheme: (theme: Theme) => void;
+  toggleTheme: () => void;
+  setViewMode: (mode: ViewMode) => void;
+  setScrollSync: (enabled: boolean) => void;
+  setScrollPosition: (position: number) => void;
+}
+
+const DEFAULT_CONTENT = `# Welcome to Markdown Studio
+
+Start typing your markdown here...
+
+## Features
+
+- **Live Preview** - See your changes in real-time
+- **Dark/Light Theme** - Toggle between themes
+- **View Modes** - Editor, Preview, or Split view
+- **Export** - Download as HTML or PDF
+- **Scroll Sync** - Editor and preview scroll together
+
+## Syntax Examples
+
+### Code Block
+
+\`\`\`javascript
+function greet(name) {
+  return \`Hello, \${name}!\`;
+}
+\`\`\`
+
+### Task List
+
+- [x] Create markdown editor
+- [x] Add live preview
+- [ ] Share with the world
+
+### Quote
+
+> "The only way to do great work is to love what you do." - Steve Jobs
+
+---
+
+Happy writing! ✨
+`;
+
+export const useEditorStore = create<EditorState>()(
+  persist(
+    (set) => ({
+      content: DEFAULT_CONTENT,
+      theme: "dark",
+      viewMode: "split",
+      scrollSync: true,
+      scrollPosition: 0,
+
+      setContent: (content) => set({ content }),
+      setTheme: (theme) => set({ theme }),
+      toggleTheme: () =>
+        set((state) => ({
+          theme: state.theme === "dark" ? "light" : "dark",
+        })),
+      setViewMode: (viewMode) => set({ viewMode }),
+      setScrollSync: (scrollSync) => set({ scrollSync }),
+      setScrollPosition: (scrollPosition) => set({ scrollPosition }),
+    }),
+    {
+      name: "markdown-studio-storage",
+      partialize: (state) => ({
+        content: state.content,
+        theme: state.theme,
+        viewMode: state.viewMode,
+        scrollSync: state.scrollSync,
+      }),
+    }
+  )
+);
