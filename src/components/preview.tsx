@@ -14,10 +14,10 @@ interface PreviewProps {
   onScroll?: (scrollPercentage: number) => void;
 }
 
-// Custom theme without background colors on tokens
+// Minimalist One Dark / Github inspired themes tailored for OKLCH palette
 const customDarkTheme: { [key: string]: React.CSSProperties } = {
   'code[class*="language-"]': {
-    color: "#c9d1d9",
+    color: "#e6e6e6",
     background: "none",
     fontFamily: "var(--font-mono)",
     fontSize: "0.875rem",
@@ -26,44 +26,33 @@ const customDarkTheme: { [key: string]: React.CSSProperties } = {
     wordSpacing: "normal",
     wordBreak: "normal",
     wordWrap: "normal",
-    lineHeight: "1.6",
+    lineHeight: "1.7",
     tabSize: 2,
   },
   'pre[class*="language-"]': {
-    color: "#c9d1d9",
+    color: "#e6e6e6",
     background: "none",
   },
-  comment: { color: "#8b949e" },
-  prolog: { color: "#8b949e" },
-  doctype: { color: "#8b949e" },
-  cdata: { color: "#8b949e" },
-  punctuation: { color: "#c9d1d9" },
-  property: { color: "#79c0ff" },
-  tag: { color: "#7ee787" },
-  boolean: { color: "#79c0ff" },
-  number: { color: "#79c0ff" },
-  constant: { color: "#79c0ff" },
-  symbol: { color: "#79c0ff" },
-  deleted: { color: "#ffa198" },
-  selector: { color: "#7ee787" },
-  "attr-name": { color: "#79c0ff" },
-  string: { color: "#a5d6ff" },
-  char: { color: "#a5d6ff" },
-  builtin: { color: "#ffa657" },
-  inserted: { color: "#7ee787" },
-  operator: { color: "#c9d1d9" },
-  entity: { color: "#ffa657", cursor: "help" },
-  url: { color: "#a5d6ff" },
-  variable: { color: "#ffa657" },
-  atrule: { color: "#79c0ff" },
-  "attr-value": { color: "#a5d6ff" },
-  function: { color: "#d2a8ff" },
-  "class-name": { color: "#ffa657" },
-  keyword: { color: "#ff7b72" },
-  regex: { color: "#a5d6ff" },
-  important: { color: "#ff7b72", fontWeight: "bold" },
-  bold: { fontWeight: "bold" },
-  italic: { fontStyle: "italic" },
+  comment: { color: "#787878", fontStyle: "italic" },
+  punctuation: { color: "#999" },
+  property: { color: "#e06c75" }, // Red/Pink
+  tag: { color: "#e06c75" },
+  boolean: { color: "#d19a66" }, // Orange
+  number: { color: "#d19a66" },
+  constant: { color: "#d19a66" },
+  symbol: { color: "#56b6c2" }, // Cyan
+  selector: { color: "#c678dd" }, // Purple
+  "attr-name": { color: "#d19a66" },
+  string: { color: "#98c379" }, // Green
+  char: { color: "#98c379" },
+  builtin: { color: "#61afef" }, // Blue
+  operator: { color: "#56b6c2" },
+  entity: { color: "#d19a66" },
+  url: { color: "#56b6c2" },
+  variable: { color: "#e06c75" },
+  function: { color: "#61afef" },
+  keyword: { color: "#c678dd" },
+  regex: { color: "#98c379" },
 };
 
 const customLightTheme: { [key: string]: React.CSSProperties } = {
@@ -77,17 +66,14 @@ const customLightTheme: { [key: string]: React.CSSProperties } = {
     wordSpacing: "normal",
     wordBreak: "normal",
     wordWrap: "normal",
-    lineHeight: "1.6",
+    lineHeight: "1.7",
     tabSize: 2,
   },
   'pre[class*="language-"]': {
     color: "#24292f",
     background: "none",
   },
-  comment: { color: "#6e7781" },
-  prolog: { color: "#6e7781" },
-  doctype: { color: "#6e7781" },
-  cdata: { color: "#6e7781" },
+  comment: { color: "#6e7781", fontStyle: "italic" },
   punctuation: { color: "#24292f" },
   property: { color: "#0550ae" },
   tag: { color: "#116329" },
@@ -95,26 +81,18 @@ const customLightTheme: { [key: string]: React.CSSProperties } = {
   number: { color: "#0550ae" },
   constant: { color: "#0550ae" },
   symbol: { color: "#0550ae" },
-  deleted: { color: "#82071e" },
   selector: { color: "#116329" },
   "attr-name": { color: "#0550ae" },
   string: { color: "#0a3069" },
   char: { color: "#0a3069" },
   builtin: { color: "#953800" },
-  inserted: { color: "#116329" },
-  operator: { color: "#24292f" },
-  entity: { color: "#953800", cursor: "help" },
+  operator: { color: "#cf222e" },
+  entity: { color: "#953800" },
   url: { color: "#0a3069" },
   variable: { color: "#953800" },
-  atrule: { color: "#0550ae" },
-  "attr-value": { color: "#0a3069" },
   function: { color: "#8250df" },
-  "class-name": { color: "#953800" },
   keyword: { color: "#cf222e" },
   regex: { color: "#0a3069" },
-  important: { color: "#cf222e", fontWeight: "bold" },
-  bold: { fontWeight: "bold" },
-  italic: { fontStyle: "italic" },
 };
 
 export const Preview = forwardRef<HTMLDivElement, PreviewProps>(
@@ -152,7 +130,7 @@ export const Preview = forwardRef<HTMLDivElement, PreviewProps>(
         if (inline) {
           return (
             <code
-              className="font-mono text-[0.875em] bg-bg-tertiary px-1.5 py-0.5 rounded text-accent"
+              className="font-mono text-[0.9em] bg-bg-tertiary px-1.5 py-0.5 rounded text-accent font-medium"
               {...props}
             >
               {children}
@@ -161,20 +139,26 @@ export const Preview = forwardRef<HTMLDivElement, PreviewProps>(
         }
 
         return (
-          <SyntaxHighlighter
-            style={theme === "dark" ? customDarkTheme : customLightTheme}
-            language={language}
-            PreTag="div"
-            customStyle={{
-              margin: 0,
-              padding: "1rem",
-              background: "var(--bg-tertiary)",
-              borderRadius: "8px",
-              overflow: "auto",
-            }}
-          >
-            {codeContent}
-          </SyntaxHighlighter>
+          <div className="relative my-6 rounded-md overflow-hidden bg-bg-tertiary w-full">
+            <SyntaxHighlighter
+              style={theme === "dark" ? customDarkTheme : customLightTheme}
+              language={language}
+              PreTag="div"
+              customStyle={{
+                margin: 0,
+                padding: "1.25rem",
+                background: "transparent",
+                fontSize: "0.875rem",
+              }}
+              codeTagProps={{
+                style: {
+                  fontFamily: "var(--font-mono)",
+                },
+              }}
+            >
+              {codeContent}
+            </SyntaxHighlighter>
+          </div>
         );
       },
       [theme]
@@ -186,35 +170,40 @@ export const Preview = forwardRef<HTMLDivElement, PreviewProps>(
         onScroll={handleScroll}
         className="h-full overflow-y-auto overflow-x-hidden bg-bg-primary"
       >
-        <article className="p-6 max-w-none text-text-primary text-base leading-7">
+        <article className="p-8 max-w-3xl mx-auto text-text-primary text-base leading-relaxed animate-fade-in">
           <ReactMarkdown
             remarkPlugins={[remarkGfm, remarkMath]}
             rehypePlugins={[rehypeKatex]}
             components={{
               code: CodeBlock,
               h1: ({ children }) => (
-                <h1 className="text-3xl font-semibold leading-tight mt-0 mb-3 text-text-primary">
+                <h1 className="text-4xl font-bold tracking-tight mt-8 mb-6 text-text-primary">
                   {children}
                 </h1>
               ),
               h2: ({ children }) => (
-                <h2 className="text-2xl font-semibold leading-tight mt-8 mb-3 text-text-primary">
+                <h2 className="text-2xl font-semibold tracking-tight mt-10 mb-4 text-text-primary border-b border-border-subtle pb-2">
                   {children}
                 </h2>
               ),
               h3: ({ children }) => (
-                <h3 className="text-xl font-semibold leading-tight mt-6 mb-3 text-text-primary">
+                <h3 className="text-xl font-semibold mt-8 mb-3 text-text-primary">
                   {children}
                 </h3>
               ),
               h4: ({ children }) => (
-                <h4 className="text-lg font-semibold leading-tight mt-6 mb-3 text-text-primary">
+                <h4 className="text-lg font-medium mt-6 mb-3 text-text-primary">
                   {children}
                 </h4>
               ),
-              p: ({ children }) => <p className="my-4">{children}</p>,
+              p: ({ children }) => (
+                <p className="leading-7 my-4 text-text-secondary">{children}</p>
+              ),
               a: ({ href, children }) => (
-                <a href={href} className="text-accent hover:underline">
+                <a
+                  href={href}
+                  className="text-accent hover:text-accent-hover underline decoration-2 decoration-accent/30 hover:decoration-accent underline-offset-2 transition-all"
+                >
                   {children}
                 </a>
               ),
@@ -223,37 +212,41 @@ export const Preview = forwardRef<HTMLDivElement, PreviewProps>(
                   {children}
                 </strong>
               ),
-              em: ({ children }) => <em className="italic">{children}</em>,
+              em: ({ children }) => (
+                <em className="italic text-text-primary">{children}</em>
+              ),
               blockquote: ({ children }) => (
-                <blockquote className="border-l-[3px] border-accent pl-4 my-6 text-text-secondary italic">
+                <blockquote className="border-l-4 border-accent pl-6 py-1 my-6 text-text-secondary italic bg-bg-secondary/50 rounded-r-lg">
                   {children}
                 </blockquote>
               ),
               ul: ({ children }) => (
-                <ul className="pl-6 my-4 list-disc marker:text-text-muted">
+                <ul className="pl-6 my-4 list-disc marker:text-accent/60 space-y-2">
                   {children}
                 </ul>
               ),
               ol: ({ children }) => (
-                <ol className="pl-6 my-4 list-decimal marker:text-text-muted">
+                <ol className="pl-6 my-4 list-decimal marker:text-accent/60 space-y-2">
                   {children}
                 </ol>
               ),
-              li: ({ children }) => <li className="my-2">{children}</li>,
-              hr: () => <hr className="border-none h-px bg-border my-8" />,
+              li: ({ children }) => <li className="pl-2">{children}</li>,
+              hr: () => <hr className="border-none h-px bg-border my-10" />,
               pre: ({ children }) => <pre className="my-6">{children}</pre>,
               table: ({ children }) => (
-                <table className="w-full border-collapse my-6">
-                  {children}
-                </table>
+                <div className="overflow-x-auto my-8 border border-border-subtle rounded-lg">
+                  <table className="w-full border-collapse text-sm">
+                    {children}
+                  </table>
+                </div>
               ),
               th: ({ children }) => (
-                <th className="border border-border px-4 py-3 text-left bg-bg-secondary font-semibold">
+                <th className="border-b border-border-subtle px-4 py-3 text-left bg-bg-secondary/50 font-semibold text-text-primary">
                   {children}
                 </th>
               ),
               td: ({ children }) => (
-                <td className="border border-border px-4 py-3 text-left">
+                <td className="border-b border-border-subtle px-4 py-3 text-left last:border-0">
                   {children}
                 </td>
               ),
@@ -261,7 +254,7 @@ export const Preview = forwardRef<HTMLDivElement, PreviewProps>(
                 <img
                   src={src}
                   alt={alt}
-                  className="max-w-full rounded-lg my-6"
+                  className="max-w-full rounded-lg my-8 shadow-md border border-border-subtle"
                 />
               ),
             }}

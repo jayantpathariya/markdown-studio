@@ -5,6 +5,7 @@ import { useEditorStore } from "@/store/editor-store";
 import { Editor } from "@/components/editor";
 import { Preview } from "@/components/preview";
 import { Toolbar } from "@/components/toolbar";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
   const { viewMode, theme, scrollSync } = useEditorStore();
@@ -60,8 +61,8 @@ export default function Home() {
   // Prevent hydration mismatch by showing loading state
   if (!mounted) {
     return (
-      <div className="flex items-center justify-center h-screen bg-bg-primary">
-        <div className="text-text-muted">Loading...</div>
+      <div className="flex items-center justify-center h-screen bg-bg-primary animate-pulse">
+        <div className="text-text-muted font-medium">Loading Studio...</div>
       </div>
     );
   }
@@ -69,39 +70,39 @@ export default function Home() {
   const showEditor = viewMode === "editor" || viewMode === "split";
   const showPreview = viewMode === "preview" || viewMode === "split";
 
-  // Dynamic grid columns based on view mode
-  const gridTemplateColumns = viewMode === "split" ? "1fr 1px 1fr" : "1fr";
-
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100vh" }}>
+    <div className="flex flex-col h-screen text-text-primary bg-bg-primary overflow-hidden transition-colors duration-300">
       <Toolbar />
 
-      <main
-        style={{
-          display: "grid",
-          gridTemplateColumns,
-          flex: 1,
-          minHeight: 0,
-          overflow: "hidden",
-        }}
-      >
-        {showEditor && (
-          <Editor
-            ref={editorRef}
-            onScroll={(pct) => handleScroll("editor", pct)}
-          />
-        )}
+      <main className="flex-1 relative min-h-0">
+        <div
+          className={cn(
+            "grid h-full",
+            viewMode === "split" ? "grid-cols-[1fr_1px_1fr]" : "grid-cols-1"
+          )}
+        >
+          {showEditor && (
+            <div className="h-full relative overflow-hidden group">
+              <Editor
+                ref={editorRef}
+                onScroll={(pct) => handleScroll("editor", pct)}
+              />
+            </div>
+          )}
 
-        {viewMode === "split" && (
-          <div style={{ background: "var(--border-color)" }} />
-        )}
+          {viewMode === "split" && (
+            <div className="h-full w-px bg-border-color transition-colors duration-300" />
+          )}
 
-        {showPreview && (
-          <Preview
-            ref={previewRef}
-            onScroll={(pct) => handleScroll("preview", pct)}
-          />
-        )}
+          {showPreview && (
+            <div className="h-full relative overflow-hidden">
+              <Preview
+                ref={previewRef}
+                onScroll={(pct) => handleScroll("preview", pct)}
+              />
+            </div>
+          )}
+        </div>
       </main>
     </div>
   );

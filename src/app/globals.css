@@ -1,40 +1,52 @@
 @import "tailwindcss";
 
 /* ========================================
-   Design Tokens
+   Design Tokens (OKLCH - Soft Paper)
    ======================================== */
 
 :root {
-  /* Light Theme */
-  --bg-primary: oklch(98% 0.005 240);
-  --bg-secondary: oklch(95% 0.008 240);
-  --bg-tertiary: oklch(90% 0.01 240);
+  /* Light Theme - "Fine Art Paper" */
+  --bg-primary: oklch(98.5% 0.002 90); /* Very pale, neutral soft grey */
+  --bg-secondary: oklch(96% 0.003 90); /* Slight misty surface */
+  --bg-tertiary: oklch(94% 0.005 90); /* Subtle grey input */
 
-  --text-primary: oklch(15% 0.01 240);
-  --text-secondary: oklch(35% 0.01 240);
-  --text-muted: oklch(55% 0.01 240);
+  --text-primary: oklch(30% 0.01 90); /* Soft charcoal (easier on eyes) */
+  --text-secondary: oklch(50% 0.01 90); /* Neutral grey subtext */
+  --text-muted: oklch(70% 0.005 90); /* Faint placeholder */
 
-  --border-color: oklch(85% 0.01 240);
-  --border-subtle: oklch(90% 0.005 240);
+  --border-color: oklch(92% 0.003 90); /* Mist border */
+  --border-subtle: oklch(96% 0.001 90); /* Barely visible divider */
 
-  --accent: oklch(55% 0.18 250);
-  --accent-hover: oklch(50% 0.2 250);
+  /* Accent - Muted Slate / Clay */
+  --accent: oklch(60% 0.08 260); /* Soft Slate Blue */
+  --accent-hover: oklch(55% 0.1 260); /* Deeper Slate */
+  --accent-foreground: oklch(99% 0.005 90);
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-md:
+    0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.06);
 }
 
 .dark {
-  --bg-primary: oklch(12% 0.01 250);
-  --bg-secondary: oklch(16% 0.012 250);
-  --bg-tertiary: oklch(22% 0.015 250);
+  /* Dark Theme - "Matte Graphite" */
+  --bg-primary: oklch(22% 0.008 260); /* Soft matte grey (not black) */
+  --bg-secondary: oklch(26% 0.01 260); /* Lighter surface */
+  --bg-tertiary: oklch(32% 0.015 260); /* Input fields */
 
-  --text-primary: oklch(95% 0.005 250);
-  --text-secondary: oklch(75% 0.01 250);
-  --text-muted: oklch(55% 0.01 250);
+  --text-primary: oklch(92% 0.005 260); /* Soft white */
+  --text-secondary: oklch(75% 0.01 260); /* Light grey */
+  --text-muted: oklch(60% 0.01 260); /* Muted grey */
 
-  --border-color: oklch(25% 0.015 250);
-  --border-subtle: oklch(20% 0.01 250);
+  --border-color: oklch(35% 0.01 260); /* Soft border */
+  --border-subtle: oklch(30% 0.01 260); /* Subtle separator */
 
-  --accent: oklch(70% 0.15 250);
-  --accent-hover: oklch(75% 0.18 250);
+  /* Accent - Soft Lavender */
+  --accent: oklch(75% 0.1 270);
+  --accent-hover: oklch(80% 0.12 270);
+  --accent-foreground: oklch(25% 0.02 260);
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.2);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
 }
 
 @theme inline {
@@ -48,12 +60,14 @@
   --color-border-subtle: var(--border-subtle);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+  --color-accent-foreground: var(--accent-foreground);
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "Fira Code", monospace;
 }
 
 /* ========================================
-   Base Styles
+   Base Styles & Resets
    ======================================== */
 
 * {
@@ -74,15 +88,49 @@ body {
   margin: 0;
   padding: 0;
   overflow: hidden;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
 }
 
 /* ========================================
-   Scrollbar Styling
+   Utilities & Animations
+   ======================================== */
+
+@layer utilities {
+  .glass {
+    background: color-mix(in oklab, var(--bg-secondary) 90%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .glass-border {
+    border: 1px solid color-mix(in oklab, var(--border-color) 40%, transparent);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   Custom Scrollbar
    ======================================== */
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -90,10 +138,11 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: 4px;
+  background: var(--bg-tertiary);
+  border-radius: 9999px;
+  transition: background 0.2s;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: var(--text-secondary);
 }
